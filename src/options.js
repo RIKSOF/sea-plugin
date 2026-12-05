@@ -17,8 +17,10 @@ import { platform, arch } from 'node:process';
  *   Custom Node.js executable cache directory.
  * @property {AssetOption} [assets]
  *   Assets to embed in the executable.
- * @property {boolean} [obfuscate]
- *   Obfuscate JavaScript before executable generation.
+ * @property {boolean|import('javascript-obfuscator').ObfuscatorOptions} [obfuscate]
+ *   Enable JavaScript obfuscation using default settings,
+ *   or provide an object to override the default settings.
+ *   Defaults to false.
  * @property {boolean} [bytecode]
  *   Convert JavaScript to V8 bytecode using Bytenode.
  * @property {boolean} [useCodeCache]

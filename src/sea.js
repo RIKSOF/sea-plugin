@@ -364,7 +364,7 @@ export async function buildSea(buildOptions) {
   );
 
   console.log(
-    `[sea-plugin] Obfuscation: ${options.obfuscate}`
+    `[sea-plugin] Obfuscation: ${Boolean(options.obfuscate)}`
   );
 
   console.log(
@@ -386,7 +386,11 @@ export async function buildSea(buildOptions) {
         output: join(
           workPath,
           'obfuscated.cjs'
-        )
+        ),
+
+        options: typeof options.obfuscate === 'object'
+          ? options.obfuscate
+          : {}
       });
     }
 

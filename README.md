@@ -218,7 +218,7 @@ The Webpack plugin, esbuild plugin and standalone SEA API share the following op
 | `os` | `string` or `string[]` | Current platform | Target operating systems and architectures. |
 | `cachePath` | `string` | `.node_cache` in the bundle directory | Directory for downloaded Node.js binaries. |
 | `assets` | `object` | `{}` | Asset definitions and custom metadata to embed. |
-| `obfuscate` | `boolean` | `false` | Obfuscate JavaScript before packaging. |
+| `obfuscate` |	`boolean or ObfuscatorOptions` |	Enable JavaScript obfuscation. Pass `true` to use default settings or an object to override individual `javascript-obfuscator` options. *Default*: `false`. |
 | `bytecode` | `boolean` | `false` | Convert the application bundle into Bytenode bytecode. Native targets only. |
 | `useCodeCache` | `boolean` | `false` | Enable Node.js SEA code caching. Native targets only. |
 | `useSnapshot` | `boolean` | `false` | Enable Node.js SEA startup snapshots. Native targets only; incompatible with bytecode conversion. |
