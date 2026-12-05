@@ -1,8 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { createRequire, wrap } from 'node:module';
+import { wrap } from 'node:module';
 import { dirname, join } from 'node:path';
-
-const require = createRequire(import.meta.url);
 
 /**
  * Reserved SEA asset name for application bytecode.
@@ -25,10 +23,11 @@ export const BYTECODE_ASSET = '__sea_application.jsc';
 export async function generateBytecode(options) {
   const { input, outputPath } = options;
 
-  const { default: bytenode } =
-    await import('bytenode');
+  /** @type {typeof import('bytenode')} */
+  const bytenode = require('bytenode');
 
-  const esbuild = await import('esbuild');
+  /** @type {typeof import('esbuild')} */
+  const esbuild = require('esbuild');
 
   const bytecodePath = join(
     outputPath,
@@ -76,7 +75,10 @@ export async function generateBytecode(options) {
     write: false,
     minify: true,
 
-    legalComments: 'none'
+    legalComments: 'none',
+
+    // Electron is not required for Node.js SEA.
+    external: ['electron']
   });
 
   // Generate the SEA entry point.

@@ -1,33 +1,25 @@
-/** @typedef {{[key: string]: {src: string, options: any}}} AssetOption */
-/** @typedef {import('webpack').Compiler} Compiler */
 /**
- * SeaWebpackPlugin – creates Node SEA executables during Webpack builds.
+ * @typedef {import('./options.js').SeaOptions}
+ *   SeaOptions
+ */
+/**
+ * @typedef {import('webpack').Compiler}
+ *   Compiler
+ */
+/**
+ * Webpack plugin that packages a Node.js application
+ * into SEA executables.
  */
 export class SeaWebpackPlugin {
   /**
-   * @param {{name?: string, nodeVersion: string, os: string | string[], cachePath?: string, assets?: AssetOption}} options
+   * @param {SeaOptions} [options]
    */
-  constructor(options?: {
-    name?: string;
-    nodeVersion: string;
-    os: string | string[];
-    cachePath?: string;
-    assets?: AssetOption;
-  });
-  name: string | undefined;
-  nodeVersion: string;
-  os: string[];
-  cachePath: string | undefined;
-  assets: AssetOption;
+  constructor(options?: SeaOptions);
+  options: import('./options.js').SeaOptions;
   /**
    * @param {Compiler} compiler
    */
-  apply(compiler: Compiler): Promise<void>;
+  apply(compiler: Compiler): void;
 }
-export type AssetOption = {
-  [key: string]: {
-    src: string;
-    options: any;
-  };
-};
+export type SeaOptions = import('./options.js').SeaOptions;
 export type Compiler = import('webpack').Compiler;

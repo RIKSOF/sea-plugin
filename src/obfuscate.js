@@ -10,7 +10,7 @@ import { readFile, writeFile } from 'node:fs/promises';
  *
  * @type {ObfuscatorOptions}
  */
-const DEFAULT_OBFUSCATION_OPTIONS = Object.freeze({
+const DEFAULT_OBFUSCATION_OPTIONS = {
   target: 'node',
 
   compact: true,
@@ -32,7 +32,9 @@ const DEFAULT_OBFUSCATION_OPTIONS = Object.freeze({
 
   disableConsoleOutput: false,
   sourceMap: false
-});
+};
+
+Object.freeze(DEFAULT_OBFUSCATION_OPTIONS);
 
 /**
  * Obfuscate an existing JavaScript bundle.
@@ -52,8 +54,9 @@ export async function obfuscate(config) {
     options = {}
   } = config;
 
-  const { default: JavaScriptObfuscator } =
-    await import('javascript-obfuscator');
+  /** @type {typeof import('javascript-obfuscator')} */
+  const JavaScriptObfuscator =
+    require('javascript-obfuscator');
 
   const source = await readFile(input, 'utf8');
 
