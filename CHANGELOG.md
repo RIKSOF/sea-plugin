@@ -1,3 +1,9 @@
+## [0.7.0](https://github.com/RIKSOF/sea-webpack-plugin/compare/0.6.0...v0.7.0) (2026-12-06)
+
+### Features
+* JavaScript obfuscation
+* Bytenode bytecode conversion
+
 ## [0.6.0](https://github.com/RIKSOF/sea-webpack-plugin/compare/0.5.0...v0.6.0) (2025-08-05)
 
 ### Features
